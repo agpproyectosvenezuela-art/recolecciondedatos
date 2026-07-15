@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formulario de contratación · Plan de Negocios</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0f2c52;          /* azul profundo */
+    --navy-2:#1b3f6e;
+    --blue:#2f6bb3;          /* azul medio */
+    --blue-soft:#5b8fca;
+    --sky:#eaf1fa;           /* azul muy claro */
+    --sky-2:#f4f8fd;
+    --line:#dbe6f3;
+    --line-2:#c7d8ec;
+    --paper:#ffffff;
+    --ink:#12233d;
+    --ink-soft:#5a6b83;
+    --dato:#1f6b4f;
+    --estim:#9a6a12;
+    --sup:#a0432f;
+    --focus:#2f6bb3;
+    --shadow:0 1px 2px rgba(15,44,82,.04),0 12px 30px -16px rgba(15,44,82,.22);
+    --shadow-sm:0 1px 2px rgba(15,44,82,.06);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Jost",-apple-system,Segoe UI,sans-serif;
+    line-height:1.6;font-weight:400;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:900px;margin:0 auto;padding:0 22px 140px}
+
+  /* ---------- Encabezado ---------- */
+  header.masthead{
+    text-align:center;padding:56px 0 30px;position:relative;
+  }
+  .crest{
+    width:52px;height:52px;margin:0 auto 20px;border-radius:50%;
+    background:linear-gradient(145deg,var(--blue),var(--navy));
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 8px 20px -8px rgba(15,44,82,.5);
+  }
+  .crest svg{width:26px;height:26px;fill:#fff}
+  .eyebrow{
+    font-size:11px;letter-spacing:.34em;text-transform:uppercase;
+    color:var(--blue);margin:0 0 16px;font-weight:500;
+  }
+  h1.title{
+    font-family:"Cormorant Garamond",Georgia,serif;
+    font-size:clamp(38px,6.6vw,60px);line-height:1.04;margin:0 0 14px;
+    font-weight:600;letter-spacing:.005em;color:var(--navy);
+  }
+  h1.title em{font-style:italic;color:var(--blue);font-weight:500}
+  .subtitle{
+    font-size:16px;color:var(--ink-soft);max-width:56ch;margin:0 auto;
+    font-weight:300;
+  }
+  .rule{
+    width:64px;height:2px;margin:26px auto 0;
+    background:linear-gradient(90deg,transparent,var(--blue-soft),transparent);
+  }
+  .masthead-meta{
+    display:flex;justify-content:center;flex-wrap:wrap;gap:6px 26px;margin-top:22px;
+    font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);
+  }
+  .masthead-meta b{color:var(--navy);font-weight:600}
+
+  /* ---------- Barra de progreso ---------- */
+  .progress-shell{
+    position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);
+    backdrop-filter:blur(8px);padding:14px 0 12px;
+    border-bottom:1px solid var(--line);margin-bottom:30px;
+  }
+  .progress-track{height:5px;background:var(--sky);border-radius:6px;overflow:hidden}
+  .progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--blue-soft),var(--navy));transition:width .4s cubic-bezier(.2,.8,.2,1)}
+  .progress-label{
+    display:flex;justify-content:space-between;align-items:baseline;margin-top:9px;
+    font-size:12px;letter-spacing:.04em;color:var(--ink-soft);
+  }
+  .progress-label b{color:var(--navy);font-weight:600}
+
+  /* ---------- Integridad ---------- */
+  .integrity{
+    background:var(--sky-2);border:1px solid var(--line);
+    border-radius:12px;padding:20px 22px;margin-bottom:34px;box-shadow:var(--shadow-sm);
+  }
+  .integrity h3{
+    margin:0 0 8px;font-family:"Cormorant Garamond",serif;
+    font-size:21px;font-weight:600;color:var(--navy);letter-spacing:.01em;
+  }
+  .integrity p{margin:0 0 14px;font-size:14px;color:var(--ink-soft);font-weight:300}
+  .tag-legend{display:flex;flex-wrap:wrap;gap:9px}
+  .chip{
+    font-size:11px;padding:4px 12px;border-radius:100px;letter-spacing:.06em;
+    border:1px solid;font-weight:500;text-transform:uppercase;
+  }
+  .chip.dato{color:var(--dato);border-color:#b6d8c7;background:#eef7f2}
+  .chip.estim{color:var(--estim);border-color:#e6d3a8;background:#faf4e6}
+  .chip.sup{color:var(--sup);border-color:#e3c1b8;background:#faefec}
+
+  /* ---------- Secciones ---------- */
+  section.study{
+    background:var(--paper);border:1px solid var(--line);border-radius:14px;
+    margin-bottom:20px;box-shadow:var(--shadow);overflow:hidden;
+    transition:box-shadow .25s;
+  }
+  section.study:hover{box-shadow:0 2px 4px rgba(15,44,82,.05),0 20px 40px -20px rgba(15,44,82,.28)}
+  .study-head{
+    display:flex;align-items:center;gap:18px;cursor:pointer;
+    padding:22px 24px;user-select:none;
+  }
+  .study-head:hover{background:var(--sky-2)}
+  .study-num{
+    font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:600;
+    color:#fff;background:linear-gradient(145deg,var(--blue),var(--navy));
+    min-width:44px;height:44px;border-radius:12px;
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+    box-shadow:0 6px 14px -6px rgba(15,44,82,.5);
+  }
+  .study-titles{flex:1}
+  .study-titles h2{
+    margin:0;font-family:"Cormorant Garamond",serif;font-size:25px;
+    font-weight:600;color:var(--navy);letter-spacing:.01em;line-height:1.1;
+  }
+  .study-titles p{margin:2px 0 0;font-size:13px;color:var(--ink-soft);font-weight:300}
+  .study-count{
+    font-size:11px;color:var(--blue);white-space:nowrap;font-weight:500;
+    background:var(--sky);padding:4px 10px;border-radius:100px;letter-spacing:.03em;
+  }
+  .chevron{transition:transform .3s ease;color:var(--blue-soft);font-size:13px}
+  .study.collapsed .chevron{transform:rotate(-90deg)}
+  .study-body{padding:2px 24px 26px}
+  .study.collapsed .study-body{display:none}
+
+  .field-group{margin-top:22px;border-top:1px solid var(--line);padding-top:20px}
+  .field-group:first-child{border-top:none;padding-top:8px}
+  .field-group > h4{
+    margin:0 0 14px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--blue);font-weight:600;
+  }
+
+  .field{margin-bottom:18px}
+  .field label.q{display:block;font-size:15px;margin-bottom:7px;color:var(--ink);font-weight:500}
+  .field .hint{font-size:12.5px;color:var(--ink-soft);margin:-3px 0 8px;font-weight:300}
+  .field .req{color:var(--sup);font-size:14px}
+
+  input[type=text],input[type=number],input[type=email],input[type=date],
+  input[type=url],input[type=tel],textarea,select{
+    width:100%;padding:11px 14px;border:1px solid var(--line-2);border-radius:9px;
+    font-family:"Jost",sans-serif;font-size:14.5px;color:var(--ink);background:#fff;
+    font-weight:400;transition:border-color .16s,box-shadow .16s;
+  }
+  textarea{min-height:78px;resize:vertical;line-height:1.55}
+  input:focus,textarea:focus,select:focus{
+    outline:none;border-color:var(--focus);box-shadow:0 0 0 3px rgba(47,107,179,.14);
+  }
+  ::placeholder{color:#9fb0c6;font-weight:300}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+  .row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px}
+  @media(max-width:640px){.row,.row-3{grid-template-columns:1fr}}
+
+  .data-line{display:grid;grid-template-columns:1fr 156px;gap:12px;align-items:start}
+  @media(max-width:640px){.data-line{grid-template-columns:1fr}}
+  .tag-select{font-size:12.5px}
+
+  .checks{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:6px}
+  .checks label{
+    display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer;
+    color:var(--ink-soft);font-weight:400;
+  }
+  .checks input{accent-color:var(--blue);width:17px;height:17px}
+
+  /* ---------- Barra de acciones ---------- */
+  .actionbar{
+    position:fixed;bottom:0;left:0;right:0;z-index:50;
+    background:rgba(255,255,255,.96);backdrop-filter:blur(10px);
+    border-top:1px solid var(--line);box-shadow:0 -8px 24px -16px rgba(15,44,82,.35);
+    padding:13px 22px;
+  }
+  .actionbar-inner{
+    max-width:900px;margin:0 auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+  }
+  .save-note{font-size:12px;color:var(--ink-soft);flex:1;min-width:130px;font-weight:400}
+  button{
+    font-family:"Jost",sans-serif;font-size:14px;font-weight:500;cursor:pointer;
+    border-radius:9px;padding:11px 18px;border:1px solid var(--navy);
+    background:var(--navy);color:#fff;transition:transform .08s,opacity .15s,background .15s;
+    display:inline-flex;align-items:center;gap:8px;letter-spacing:.01em;
+  }
+  button:hover{opacity:.92}
+  button:active{transform:translateY(1px)}
+  button.ghost{background:#fff;color:var(--navy);border-color:var(--line-2)}
+  button.ghost:hover{background:var(--sky-2)}
+  button.wa{background:#25D366;border-color:#25D366;color:#fff}
+  button.wa:hover{background:#1eb658}
+  button svg{width:16px;height:16px;flex-shrink:0}
+
+  footer.legal{
+    margin-top:38px;padding-top:20px;border-top:1px solid var(--line);
+    font-size:12.5px;color:var(--ink-soft);font-weight:300;text-align:center;
+    max-width:66ch;margin-left:auto;margin-right:auto;
+  }
+
+  /* ---------- Modal WhatsApp ---------- */
+  .modal-bg{
+    position:fixed;inset:0;background:rgba(15,44,82,.45);backdrop-filter:blur(3px);
+    z-index:60;display:none;align-items:center;justify-content:center;padding:20px;
+  }
+  .modal-bg.show{display:flex}
+  .modal{
+    background:#fff;border-radius:16px;max-width:420px;width:100%;padding:28px;
+    box-shadow:0 30px 60px -20px rgba(15,44,82,.5);
+  }
+  .modal h3{
+    margin:0 0 6px;font-family:"Cormorant Garamond",serif;font-size:26px;
+    color:var(--navy);font-weight:600;
+  }
+  .modal p{margin:0 0 18px;font-size:13.5px;color:var(--ink-soft);font-weight:300}
+  .modal label{display:block;font-size:13px;font-weight:500;margin:0 0 6px;color:var(--ink)}
+  .modal-actions{display:flex;gap:10px;margin-top:20px}
+  .modal-actions button{flex:1;justify-content:center}
+
+  @media print{
+    .progress-shell,.actionbar,.chevron,.study-count,.crest{display:none!important}
+    .study-head{padding:8px 0;cursor:default}
+    .study.collapsed .study-body{display:block}
+    section.study{box-shadow:none;border:1px solid #ccc;break-inside:avoid;margin-bottom:14px}
+    body{background:#fff}
+    header.masthead{padding:10px 0 16px}
+    .integrity{break-inside:avoid}
+    .wrap{padding-bottom:0}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="crest">
+      <svg viewBox="0 0 24 24"><path d="M3 21V9l9-6 9 6v12h-6v-7h-6v7H3z"/></svg>
+    </div>
+    <p class="eyebrow">Formulario de contratación</p>
+    <h1 class="title">Plan de <em>Negocios</em><br>Datos del cliente</h1>
+    <p class="subtitle">Reúne la información para desarrollar tu plan completo en seis estudios: mercado, técnico, legal, organizacional, económico y evaluación financiera. Responde lo que puedas; lo que no sepas con certeza, márcalo como estimación o supuesto.</p>
+    <div class="rule"></div>
+    <div class="masthead-meta">
+      <span>ID <b>PN-REQ-001</b></span>
+      <span>Estudios <b>6</b></span>
+      <span>Guardado <b>local</b></span>
+    </div>
+  </header>
+
+  <div class="progress-shell">
+    <div class="progress-track"><div class="progress-fill" id="pfill"></div></div>
+    <div class="progress-label">
+      <span>Progreso de compleción</span>
+      <span><b id="pcount">0</b> de <b id="ptotal">0</b> campos · <b id="ppct">0%</b></span>
+    </div>
+  </div>
+
+  <div class="integrity">
+    <h3>Cómo marcar la calidad de cada dato</h3>
+    <p>Para que tu plan sea sólido ante bancos o inversionistas, cada cifra clave indica de dónde viene. Junto a esos campos verás un selector: elígelo con honestidad. Un supuesto bien identificado vale más que un dato inventado.</p>
+    <div class="tag-legend">
+      <span class="chip dato">Dato · verificado</span>
+      <span class="chip estim">Estimación · calculado</span>
+      <span class="chip sup">Supuesto · por validar</span>
+    </div>
+  </div>
+
+  <form id="pnform">
+
+  <!-- 0 FICHA -->
+  <section class="study" data-study>
+    <div class="study-head"><div class="study-num">0</div>
+      <div class="study-titles"><h2>Ficha general del proyecto</h2><p>Identificación del negocio y datos de contacto.</p></div>
+      <div class="study-count" data-count></div><div class="chevron">▾</div></div>
+    <div class="study-body">
+      <div class="field-group"><h4>Identificación</h4>
+        <div class="row">
+          <div class="field"><label class="q">Nombre del negocio o proyecto <span class="req">*</span></label><input type="text" data-req name="neg_nombre"></div>
+          <div class="field"><label class="q">Sector / industria <span class="req">*</span></label><input type="text" data-req name="neg_sector" placeholder="Educación en línea, alimentos, fintech…"></div>
+        </div>
+        <div class="field"><label class="q">Propuesta de valor en una frase <span class="req">*</span></label><span class="hint">Qué problema resuelves y para quién.</span><textarea data-req name="neg_propuesta"></textarea></div>
+        <div class="row">
+          <div class="field"><label class="q">Etapa actual</label><select name="neg_etapa"><option value="">Selecciona…</option><option>Solo idea</option><option>Validación / prototipo</option><option>Ya operando</option><option>En expansión</option></select></div>
+          <div class="field"><label class="q">Propósito del plan</label><select name="neg_proposito"><option value="">Selecciona…</option><option>Hoja de ruta interna</option><option>Solicitar crédito bancario</option><option>Buscar inversionistas</option><option>Postular a fondo / concurso</option><option>Requisito académico</option></select></div>
+        </div>
+      </div>
+      <div class="field-group"><h4>Contacto y alcance</h4>
+        <div class="row">
+          <div class="field"><label class="q">Persona de contacto <span class="req">*</span></label><input type="text" data-req name="con_nombre"></div>
+          <div class="field"><label class="q">Correo electrónico <span class="req">*</span></label><input type="email" data-req name="con_email"></div>
+        </div>
+        <div class="row-3">
+          <div class="field"><label class="q">Teléfono / WhatsApp</label><input type="tel" name="con_tel"></div>
+          <div class="field"><label class="q">País y ciudad <span class="req">*</span></label><input type="text" data-req name="con_lugar"></div>
+          <div class="field"><label class="q">Horizonte</label><select name="con_horizonte"><option value="">Selecciona…</option><option>3 años</option><option>5 años</option><option>Otro</option></select></div>
+        </div>
+        <div class="field"><label class="q">Moneda de trabajo del plan</label><span class="hint">En economías con inflación alta conviene fijar la referencia (ej. USD).</span><input type="text" name="con_moneda" placeholder="USD, EUR, moneda local…"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1 MERCADO -->
+  <section class="study collapsed" data-study>
+    <div class="study-head"><div class="study-num">1</div>
+      <div class="study-titles"><h2>Estudio de mercado</h2><p>Clientes, demanda, competencia y tamaño del mercado.</p></div>
+      <div class="study-count" data-count></div><div class="chevron">▾</div></div>
+    <div class="study-body">
+      <div class="field-group"><h4>Cliente objetivo</h4>
+        <div class="field"><label class="q">¿Quién es tu cliente ideal? <span class="req">*</span></label><span class="hint">Edad, ubicación, ingreso, ocupación, hábitos.</span><textarea data-req name="mk_cliente"></textarea></div>
+        <div class="field"><label class="q">¿Qué necesidad o problema concreto le resuelves?</label><textarea name="mk_necesidad"></textarea></div>
+        <div class="field"><label class="q">¿Cómo resuelve hoy ese problema sin ti?</label><span class="hint">Sustitutos actuales: la razón real por la que alguien podría no comprarte.</span><textarea name="mk_alternativa"></textarea></div>
+        <div class="data-line">
+          <div class="field" style="margin-bottom:0"><label class="q">¿Cuánto está dispuesto a pagar?</label><input type="text" name="mk_disposicion" placeholder="Rango de precio y por qué"></div>
+          <div class="field" style="margin-bottom:0"><label class="q">Tipo de dato</label><select class="tag-select" name="mk_disposicion_tag"><option value="">—</option><option>DATO</option><option>ESTIMACIÓN</option><option>SUPUESTO</option></select></div>
+        </div>
+      </div>
+      <div class="field-group"><h4>Tamaño y demanda</h4>
+        <div class="data-line">
+          <div class="field" style="margin-bottom:0"><label class="q">Clientes potenciales en tu zona</label><input type="text" name="mk_tam" placeholder="Ej. 80.000 hogares"></div>
+          <div class="field" style="margin-bottom:0"><label class="q">Tipo de dato</label><select class="tag-select" name="mk_tam_tag"><option value="">—</option><option>DATO</option><option>ESTIMACIÓN</option><option>SUPUESTO</option></select></div>
+        </div>
+        <div class="data-line">
+          <div class="field" style="margin-bottom:0"><label class="q">¿Cuántos captarías el primer año?</label><input type="text" name="mk_som" placeholder="Nº de clientes o % del mercado"></div>
+          <div class="field" style="margin-bottom:0"><label class="q">Tipo de dato</label><select class="tag-select" name="mk_som_tag"><option value="">—</option><option>DATO</option><option>ESTIMACIÓN</option><option>SUPUESTO</option></select></div>
+        </div>
+        <div class="field"><label class="q">¿El mercado crece, está estable o cae? ¿Hay estacionalidad?</label><textarea name="mk_tendencia"></textarea></div>
+        <div class="field"><label class="q">Fuentes que respaldan estos números</label><span class="hint">Estadística oficial, informes, encuestas propias. Deja en blanco si aún no las tienes.</span><textarea name="mk_fuentes"></textarea></div>
+      </div>
+      <div class="field-group"><h4>Competencia</h4>
+        <div class="field"><label class="q">Tus 3 principales competidores <span class="req">*</span></label><span class="hint">Directos e indirectos. Para cada uno: nombre y qué ofrecen.</span><textarea data-req name="mk_competidores"></textarea></div>
+        <div class="row">
+          <div class="field"><label class="q">¿A qué precio venden ellos?</label><input type="text" name="mk_precios_comp"></div>
+          <div class="field"><label class="q">¿Qué te hará diferente o mejor?</label><input type="text" name="mk_diferenciador"></div>
+        </div>
+      </div>
+      <div class="field-group"><h4>Comercialización</h4>
+        <div class="field"><label class="q">¿Por qué canales llegarás a tus clientes?</label><span class="hint">Redes, punto físico, referidos, distribuidores…</span><textarea name="mk_canales"></textarea></div>
+        <div class="field"><label class="q">¿Cómo piensas darte a conocer?</label><textarea name="mk_promocion"></textarea></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 TÉCNICO -->
+  <section class="study collapsed" data-study>
+    <div class="study-head"><div class="study-num">2</div>
+      <div class="study-titles"><h2>Estudio técnico</h2><p>Cómo se produce o entrega tu producto o servicio.</p></div>
+      <div class="study-count" data-count></div><div class="chevron">▾</div></div>
+    <div class="study-body">
+      <div class="field-group"><h4>Producto o servicio</h4>
+        <div class="field"><label class="q">Descríbelo en detalle <span class="req">*</span></label><textarea data-req name="tec_producto"></textarea></div>
+        <div class="field"><label class="q">Paso a paso de cómo se produce o entrega</label><span class="hint">Desde el inicio hasta que el cliente lo recibe.</span><textarea name="tec_proceso"></textarea></div>
+      </div>
+      <div class="field-group"><h4>Recursos e infraestructura</h4>
+        <div class="field"><label class="q">¿Qué equipos, maquinaria o tecnología necesitas?</label><textarea name="tec_equipos"></textarea></div>
+        <div class="field"><label class="q">¿Qué instalaciones o local requieres? ¿Ya lo tienes?</label><textarea name="tec_local"></textarea></div>
+        <div class="row">
+          <div class="field"><label class="q">Ubicación prevista</label><input type="text" name="tec_ubicacion"></div>
+          <div class="field"><label class="q">¿Propio, alquilado o por adquirir?</label><select name="tec_tenencia"><option value="">Selecciona…</option><option>Propio</option><option>Alquilado</option><option>Por adquirir</option></select></div>
+        </div>
+      </div>
+      <div class="field-group"><h4>Insumos y proveedores</h4>
+        <div class="field"><label class="q">¿Qué materias primas o insumos necesitas?</label><textarea name="tec_insumos"></textarea></div>
+        <div class="field"><label class="q">¿Tienes proveedores identificados? ¿Quiénes?</label><textarea name="tec_proveedores"></textarea></div>
+        <div class="data-line">
+          <div class="field" style="margin-bottom:0"><label class="q">Capacidad de producción prevista</label><input type="text" name="tec_capacidad" placeholder="200 unidades/día, 50 alumnos/mes…"></div>
+          <div class="field" style="margin-bottom:0"><label class="q">Tipo de dato</label><select class="tag-select" name="tec_capacidad_tag"><option value="">—</option><option>DATO</option><option>ESTIMACIÓN</option><option>SUPUESTO</option></select></div>
+        </div>
+      </div>
+      <div class="field-group"><h4>Personal técnico</h4>
+        <div class="field"><label class="q">¿Cuántas personas se necesitan para operar y con qué perfil?</label><textarea name="tec_personal"></textarea></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 LEGAL -->
+  <section class="study collapsed" data-study>
+    <div class="study-head"><div class="study-num">3</div>
+      <div class="study-titles"><h2>Estudio legal</h2><p>Forma jurídica, permisos y obligaciones.</p></div>
+      <div class="study-count" data-count></div><div class="chevron">▾</div></div>
+    <div class="study-body">
+      <div class="field-group"><h4>Constitución</h4>
+        <div class="row">
+          <div class="field"><label class="q">¿Bajo qué figura operarás?</label><select name="leg_figura"><option value="">Selecciona…</option><option>Persona natural / autónomo</option><option>Empresa individual</option><option>Sociedad (varios socios)</option><option>Cooperativa / asociación</option><option>Aún no decidido</option></select></div>
+          <div class="field"><label class="q">¿Ya está constituida legalmente?</label><select name="leg_constituida"><option value="">Selecciona…</option><option>Sí, formalizada</option><option>En trámite</option><option>No, aún no</option></select></div>
+        </div>
+      </div>
+      <div class="field-group"><h4>Permisos y regulación</h4>
+        <div class="field"><label class="q">¿Qué licencias o permisos exige tu actividad?</label><span class="hint">Sanitarios, municipales, sectoriales. Si no sabes, escríbelo — el equipo lo verifica.</span><textarea name="leg_permisos"></textarea></div>
+        <div class="field"><label class="q">¿Tu sector tiene regulación especial?</label><span class="hint">Educación, salud, alimentos, finanzas suelen tenerla.</span><textarea name="leg_regulacion"></textarea></div>
+        <div class="checks">
+          <label><input type="checkbox" name="leg_datos_personales"> Manejaré datos personales de clientes</label>
+          <label><input type="checkbox" name="leg_importa"> Importaré o exportaré productos</label>
+          <label><input type="checkbox" name="leg_marca"> Quiero registrar marca / propiedad intelectual</label>
+        </div>
+      </div>
+      <div class="field-group"><h4>Obligaciones y contratos</h4>
+        <div class="field"><label class="q">¿Qué obligaciones tributarias prevés?</label><span class="hint">Impuestos que crees que aplican. El equipo puede orientarte.</span><textarea name="leg_tributos"></textarea></div>
+        <div class="field"><label class="q">¿Habrá contratos clave? (socios, proveedores, empleados)</label><textarea name="leg_contratos"></textarea></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 ORGANIZACIONAL -->
+  <section class="study collapsed" data-study>
+    <div class="study-head"><div class="study-num">4</div>
+      <div class="study-titles"><h2>Estudio organizacional</h2><p>Estructura, equipo y funcionamiento interno.</p></div>
+      <div class="study-count" data-count></div><div class="chevron">▾</div></div>
+    <div class="study-body">
+      <div class="field-group"><h4>Dirección y propósito</h4>
+        <div class="field"><label class="q">Misión: ¿a qué se dedica tu negocio?</label><textarea name="org_mision"></textarea></div>
+        <div class="field"><label class="q">Visión: ¿dónde quieres estar en 3-5 años?</label><textarea name="org_vision"></textarea></div>
+        <div class="field"><label class="q">Valores u objetivos principales</label><textarea name="org_valores"></textarea></div>
+      </div>
+      <div class="field-group"><h4>Equipo</h4>
+        <div class="field"><label class="q">¿Quiénes forman el equipo fundador y qué aporta cada uno? <span class="req">*</span></label><span class="hint">Nombres, rol y experiencia. Un inversionista mira mucho al equipo.</span><textarea data-req name="org_fundadores"></textarea></div>
+        <div class="data-line">
+          <div class="field" style="margin-bottom:0"><label class="q">Nº de personas al arrancar</label><input type="number" name="org_headcount"></div>
+          <div class="field" style="margin-bottom:0"><label class="q">Tipo de dato</label><select class="tag-select" name="org_headcount_tag"><option value="">—</option><option>DATO</option><option>ESTIMACIÓN</option><option>SUPUESTO</option></select></div>
+        </div>
+        <div class="field"><label class="q">Puestos a cubrir y funciones principales</label><span class="hint">Describe cada cargo y qué hará. Esto arma el organigrama.</span><textarea name="org_puestos"></textarea></div>
+      </div>
+      <div class="field-group"><h4>Operación</h4>
+        <div class="field"><label class="q">¿Cómo se tomarán las decisiones y quién dirige?</label><textarea name="org_gobierno"></textarea></div>
+        <div class="field"><label class="q">¿Habrá funciones que subcontratarás? ¿Cuáles?</label><span class="hint">Contabilidad, marketing, logística…</span><textarea name="org_outsourcing"></textarea></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 ECONÓMICO -->
+  <section class="study collapsed" data-study>
+    <div class="study-head"><div class="study-num">5</div>
+      <div class="study-titles"><h2>Estudio económico</h2><p>Inversión, costos, precios e ingresos previstos.</p></div>
+      <div class="study-count" data-count></div><div class="chevron">▾</div></div>
+    <div class="study-body">
+      <div class="field-group"><h4>Inversión inicial</h4>
+        <div class="data-line">
+          <div class="field" style="margin-bottom:0"><label class="q">¿Cuánto necesitas para arrancar? <span class="req">*</span></label><span class="hint">Todo lo que hace falta antes de vender.</span><input type="text" data-req name="eco_inversion"></div>
+          <div class="field" style="margin-bottom:0"><label class="q">Tipo de dato</label><select class="tag-select" name="eco_inversion_tag"><option value="">—</option><option>DATO</option><option>ESTIMACIÓN</option><option>SUPUESTO</option></select></div>
+        </div>
+        <div class="field"><label class="q">Desglosa en qué se irá esa inversión</label><span class="hint">Equipos, local, inventario inicial, permisos, capital de trabajo…</span><textarea name="eco_inversion_desglose"></textarea></div>
+      </div>
+      <div class="field-group"><h4>Precios e ingresos</h4>
+        <div class="data-line">
+          <div class="field" style="margin-bottom:0"><label class="q">Precio de venta por producto/servicio <span class="req">*</span></label><input type="text" data-req name="eco_precio"></div>
+          <div class="field" style="margin-bottom:0"><label class="q">Tipo de dato</label><select class="tag-select" name="eco_precio_tag"><option value="">—</option><option>DATO</option><option>ESTIMACIÓN</option><option>SUPUESTO</option></select></div>
+        </div>
+        <div class="data-line">
+          <div class="field" style="margin-bottom:0"><label class="q">Ventas esperadas por mes</label><input type="text" name="eco_ventas" placeholder="Unidades o monto"></div>
+          <div class="field" style="margin-bottom:0"><label class="q">Tipo de dato</label><select class="tag-select" name="eco_ventas_tag"><option value="">—</option><option>DATO</option><option>ESTIMACIÓN</option><option>SUPUESTO</option></select></div>
+        </div>
+        <div class="field"><label class="q">¿El ingreso es único, recurrente (suscripción) o mixto?</label><input type="text" name="eco_modelo_ingreso"></div>
+      </div>
+      <div class="field-group"><h4>Costos y gastos</h4>
+        <div class="data-line">
+          <div class="field" style="margin-bottom:0"><label class="q">Costo de producir/entregar una unidad</label><input type="text" name="eco_costo_unit"></div>
+          <div class="field" style="margin-bottom:0"><label class="q">Tipo de dato</label><select class="tag-select" name="eco_costo_unit_tag"><option value="">—</option><option>DATO</option><option>ESTIMACIÓN</option><option>SUPUESTO</option></select></div>
+        </div>
+        <div class="data-line">
+          <div class="field" style="margin-bottom:0"><label class="q">Gastos fijos mensuales</label><span class="hint">Alquiler, sueldos, servicios: lo que pagas vendas o no.</span><input type="text" name="eco_gastos_fijos"></div>
+          <div class="field" style="margin-bottom:0"><label class="q">Tipo de dato</label><select class="tag-select" name="eco_gastos_fijos_tag"><option value="">—</option><option>DATO</option><option>ESTIMACIÓN</option><option>SUPUESTO</option></select></div>
+        </div>
+      </div>
+      <div class="field-group"><h4>Financiamiento</h4>
+        <div class="field"><label class="q">¿De dónde saldrá el dinero para arrancar?</label><span class="hint">Ahorros, socios, préstamo, inversionista, fondo.</span><textarea name="eco_financiamiento"></textarea></div>
+        <div class="row">
+          <div class="field"><label class="q">% con capital propio</label><input type="text" name="eco_pct_propio"></div>
+          <div class="field"><label class="q">% con financiamiento externo</label><input type="text" name="eco_pct_externo"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 EVALUACIÓN FINANCIERA -->
+  <section class="study collapsed" data-study>
+    <div class="study-head"><div class="study-num">6</div>
+      <div class="study-titles"><h2>Evaluación financiera</h2><p>Rentabilidad, retorno y supuestos de proyección.</p></div>
+      <div class="study-count" data-count></div><div class="chevron">▾</div></div>
+    <div class="study-body">
+      <div class="field-group"><h4>Expectativas de rentabilidad</h4>
+        <div class="field"><label class="q">¿En cuánto tiempo esperas recuperar la inversión?</label><span class="hint">Tu expectativa. El equipo la contrasta con los números.</span><input type="text" name="fin_recuperacion"></div>
+        <div class="data-line">
+          <div class="field" style="margin-bottom:0"><label class="q">Rentabilidad o margen que esperas</label><input type="text" name="fin_margen" placeholder="Ej. 30% de margen"></div>
+          <div class="field" style="margin-bottom:0"><label class="q">Tipo de dato</label><select class="tag-select" name="fin_margen_tag"><option value="">—</option><option>DATO</option><option>ESTIMACIÓN</option><option>SUPUESTO</option></select></div>
+        </div>
+      </div>
+      <div class="field-group"><h4>Supuestos de proyección</h4>
+        <span class="hint" style="display:block;margin:-6px 0 14px">Estos supuestos alimentan el flujo de caja, el VAN y la TIR. Sé realista: aquí un plan se sostiene o se cae.</span>
+        <div class="row">
+          <div class="field"><label class="q">Crecimiento anual de ventas esperado</label><input type="text" name="fin_crecimiento" placeholder="Ej. 15% al año"></div>
+          <div class="field"><label class="q">Inflación / devaluación a considerar</label><input type="text" name="fin_inflacion"></div>
+        </div>
+        <div class="field"><label class="q">¿Qué tasa de retorno mínima te haría sentir que vale la pena?</label><span class="hint">Sirve para calcular el VAN. Si no lo sabes, déjalo en blanco.</span><input type="text" name="fin_tasa"></div>
+      </div>
+      <div class="field-group"><h4>Riesgos y escenarios</h4>
+        <div class="field"><label class="q">¿Qué es lo que más podría salir mal? <span class="req">*</span></label><span class="hint">Los 2-3 riesgos que más te preocupan. La honestidad aquí fortalece el plan.</span><textarea data-req name="fin_riesgos"></textarea></div>
+        <div class="field"><label class="q">Si las ventas fueran la mitad de lo esperado, ¿el negocio aguanta?</label><textarea name="fin_escenario_malo"></textarea></div>
+      </div>
+      <div class="field-group"><h4>Cierre</h4>
+        <div class="field"><label class="q">¿Algo más que el equipo deba saber?</label><textarea name="fin_notas"></textarea></div>
+      </div>
+    </div>
+  </section>
+
+  </form>
+
+  <footer class="legal">
+    Este formulario distingue entre datos verificados, estimaciones fundamentadas y supuestos por validar. Ninguna cifra se da por cierta sin respaldo. Tus respuestas se guardan solo en este navegador hasta que las exportes o las envíes.
+  </footer>
+</div>
+
+<div class="actionbar">
+  <div class="actionbar-inner">
+    <span class="save-note" id="savenote">Sin cambios aún</span>
+    <button type="button" class="ghost" onclick="expandAll()">Expandir todo</button>
+    <button type="button" class="ghost" onclick="exportText()">Descargar .txt</button>
+    <button type="button" class="wa" onclick="openWA()">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-1.6-.8-2.6-1.4-3.7-3.2-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.3 5.2 4.6 1.9.8 2.7.9 3.6.8.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3M12 2a10 10 0 00-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1012 2z"/></svg>
+      Enviar por WhatsApp
+    </button>
+    <button type="button" onclick="window.print()">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 9V2h12v7h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v3H6v-3H4a2 2 0 01-2-2v-6a2 2 0 012-2h2zm2-5v5h8V4H8zm0 12v4h8v-4H8zm10-4a1 1 0 100-2 1 1 0 000 2z"/></svg>
+      Imprimir / PDF
+    </button>
+  </div>
+</div>
+
+<!-- Modal WhatsApp -->
+<div class="modal-bg" id="waModal">
+  <div class="modal">
+    <h3>Enviar por WhatsApp</h3>
+    <p>Se abrirá WhatsApp con un resumen de tus respuestas listo para enviar. Escribe el número con código de país (sin + ni espacios), o déjalo vacío para elegir el contacto al abrir.</p>
+    <label>Número de destino (opcional)</label>
+    <input type="tel" id="waNumber" placeholder="Ej. 584121234567">
+    <div class="modal-actions">
+      <button type="button" class="ghost" onclick="closeWA()">Cancelar</button>
+      <button type="button" class="wa" onclick="sendWA()">Abrir WhatsApp</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const form=document.getElementById('pnform');
+  const studies=[...document.querySelectorAll('[data-study]')];
+
+  studies.forEach(s=>s.querySelector('.study-head').addEventListener('click',()=>s.classList.toggle('collapsed')));
+  function expandAll(){studies.forEach(s=>s.classList.remove('collapsed'));}
+
+  function allFields(scope){return [...scope.querySelectorAll('input[name],textarea[name],select[name]')];}
+  function isFilled(el){return el.type==='checkbox'?el.checked:(el.value&&el.value.trim().length>0);}
+  function updateProgress(){
+    const f=allFields(form),total=f.length,filled=f.filter(isFilled).length;
+    const pct=total?Math.round(filled/total*100):0;
+    pfill.style.width=pct+'%';pcount.textContent=filled;ptotal.textContent=total;ppct.textContent=pct+'%';
+    studies.forEach(s=>{const sf=allFields(s),sfl=sf.filter(isFilled).length;const b=s.querySelector('[data-count]');if(b)b.textContent=sfl+'/'+sf.length;});
+  }
+  function collect(){const d={};allFields(form).forEach(el=>d[el.name]=el.type==='checkbox'?el.checked:el.value);return d;}
+  function touch(){updateProgress();const t=new Date().toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'});savenote.textContent='Cambios registrados · '+t;}
+  form.addEventListener('input',touch);form.addEventListener('change',touch);
+
+  const labels={};
+  document.querySelectorAll('.field').forEach(f=>{const inp=f.querySelector('[name]'),q=f.querySelector('label.q');if(inp&&q)labels[inp.name]=q.textContent.replace('*','').trim();});
+
+  function buildSummary(){
+    const data=collect();let out='PLAN DE NEGOCIOS — DATOS DEL CLIENTE\n';
+    out+='Documento PN-REQ-001 · '+new Date().toLocaleDateString('es')+'\n'+'='.repeat(40)+'\n';
+    studies.forEach(s=>{
+      const title=s.querySelector('h2').textContent;
+      out+='\n▸ '+title.toUpperCase()+'\n';
+      allFields(s).forEach(el=>{
+        if(el.name.endsWith('_tag'))return;
+        const lbl=labels[el.name]||el.name;
+        let val=el.type==='checkbox'?(el.checked?'Sí':'No'):(el.value||'—');
+        if(val==='—'||val==='No')return; // resumen solo con lo respondido
+        const tagEl=form.querySelector('[name="'+el.name+'_tag"]');
+        const tag=tagEl&&tagEl.value?' ['+tagEl.value+']':'';
+        out+='• '+lbl+': '+val+tag+'\n';
+      });
+    });
+    return out;
+  }
+  function download(fn,c,t){const b=new Blob([c],{type:t}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=fn;a.click();URL.revokeObjectURL(u);}
+  function exportText(){download('plan_negocios_resumen.txt',buildSummary(),'text/plain');}
+
+  // WhatsApp
+  function openWA(){waModal.classList.add('show');}
+  function closeWA(){waModal.classList.remove('show');}
+  function sendWA(){
+    const num=document.getElementById('waNumber').value.replace(/\D/g,'');
+    const txt=encodeURIComponent(buildSummary());
+    const base=num?('https://wa.me/'+num+'?text='+txt):('https://wa.me/?text='+txt);
+    window.open(base,'_blank');closeWA();
+  }
+  waModal.addEventListener('click',e=>{if(e.target===waModal)closeWA();});
+
+  updateProgress();
+</script>
+</body>
+</html>
